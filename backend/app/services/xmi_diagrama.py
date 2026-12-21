@@ -18,7 +18,22 @@ no alcanza a cubrir lo que modela el diagrama:
 - El tipo de dato de un atributo (`atributos[].tipo`) se modela como un
   `uml:PrimitiveType` propio del modelo (uno por cada nombre de tipo
   distinto usado), referenciado por `type` en el `ownedAttribute`. No se
-  intenta resolver contra la librería de tipos primitivos de UML.
+  intenta resolver contra la librería de tipos primitivos de UML. Como EA no
+  resuelve esa referencia al importar, además se escribe un bloque
+  `<xmi:Extension extender="Enterprise Architect">` con solo los elementos
+  (clases): tipo de cada atributo y retorno/parámetros de cada operación en
+  texto plano, que es de donde EA los lee. Sin layout ni conectores. EA
+  solo lee esa extensión si el archivo trae `<xmi:Documentation
+  exporter="Enterprise Architect">` como primer hijo de `<xmi:XMI>`.
+- Un tipo (de atributo, parámetro o retorno) que coincide exactamente con
+  el nombre de una clase del diagrama referencia el xmi:id de esa clase;
+  solo los demás tipos generan un `uml:PrimitiveType`.
+- Métodos: el texto libre ("nombre(param: tipo, ...): retorno") se parsea;
+  `name` lleva solo el nombre (con la firma completa EA muestra
+  "anular(): void()"), cada parámetro va como `ownedParameter
+  direction="in"` y el retorno como `ownedParameter direction="return"`. Al
+  importar se rearma el texto con esa forma, así que un método guardado sin
+  paréntesis ("cerrar") vuelve como "cerrar()".
 - La multiplicidad de un extremo de relación solo viaja si el texto libre
   que cargó el usuario matchea un patrón reconocible (`"1"`, `"0..1"`,
   `"0..*"`, `"*"`). Texto libre no estándar (ej. "muchos") no tiene
@@ -40,6 +55,7 @@ no alcanza a cubrir lo que modela el diagrama:
 import re
 from xml.etree import ElementTree as ET
 
+from app.services.constantes_diagrama import parsear_firma as _parsear_firma
 from app.services.exportacion_diagrama import ArchivoInvalidoError, validar_contenido
 
 NS_XMI = "http://schema.omg.org/spec/XMI/2.1"
@@ -51,10 +67,58 @@ XMI_IDREF = f"{{{NS_XMI}}}idref"
 ET.register_namespace("xmi", NS_XMI)
 ET.register_namespace("uml", NS_UML)
 
-_VISIBILIDAD_A_UML = {"publico": "public", "privado": "private", "protegido": "protected"}
+_VISIBILIDAD_A_UML = {"publico": "public", "privado": "private", "protegido": "protected", "paquete": "package"}
 _VISIBILIDAD_DESDE_UML = {v: k for k, v in _VISIBILIDAD_A_UML.items()}
 
 _PATRON_MULTIPLICIDAD = re.compile(r"^\s*(\d+|\*)\s*(?:\.\.\s*(\d+|\*)\s*)?$")
+
+
+
+# tipoClase -> metaclase UML del packagedElement. "abstracta" es una uml:Class con
+# isAbstract="true". La clase de asociación se decide aparte (depende de las relaciones).
+_METACLASE_UML = {
+    "clase": "uml:Class",
+    "abstracta": "uml:Class",
+    "interfaz": "uml:Interface",
+    "enumeracion": "uml:Enumeration",
+}
+_TIPO_CLASE_DESDE_UML = {"uml:Interface": "interfaz", "uml:Enumeration": "enumeracion"}
+_METACLASES_DE_NODO = ("uml:Class", "uml:AssociationClass", "uml:Interface", "uml:Enumeration")
+
+
+def _tipo_clase_desde_xmi(xmi_type: str | None, es_abstracta: str | None) -> str:
+    if xmi_type in _TIPO_CLASE_DESDE_UML:
+        return _TIPO_CLASE_DESDE_UML[xmi_type]
+    return "abstracta" if (es_abstracta or "").lower() == "true" else "clase"
+
+
+def _abstracta_ea(elem: ET.Element) -> str | None:
+    """EA marca la clase abstracta en <properties isAbstract="true"> del bloque Extension."""
+    props = elem.find("properties")
+    return props.get("isAbstract") if props is not None else None
+
+
+_VISIBILIDAD_A_SCOPE_EA = {"publico": "Public", "privado": "Private", "protegido": "Protected", "paquete": "Package"}
+
+
+def _armar_firma(nombre: str, parametros: list[tuple[str, str]], retorno: str | None) -> str:
+    params = ", ".join(f"{n}: {t}" if t else n for n, t in parametros)
+    firma = f"{nombre}({params})"
+    return f"{firma}: {retorno}" if retorno else firma
+
+
+def _nombre_tipo(ref: str | None, tipos_primitivos: dict[str, str], respaldo: str | None = None) -> str:
+    """Nombre legible de un tipo referenciado por id: primero los
+    uml:PrimitiveType del propio archivo, después lo que diga la extensión de
+    EA (`respaldo`), y por último los ids de la librería de EA que no se
+    declaran en el archivo (ej. "EAJava_String" -> "String")."""
+    if ref in tipos_primitivos:
+        return tipos_primitivos[ref]
+    if respaldo:
+        return respaldo
+    if ref and ref.startswith("EA") and "_" in ref:
+        return ref.split("_", 1)[1]
+    return ""
 
 
 def _slug(texto: str) -> str:
@@ -159,7 +223,132 @@ def _visibilidad_ea(valor: str | None) -> str:
     return _VISIBILIDAD_DESDE_UML.get((valor or "").lower(), "publico")
 
 
-def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
+def _indice_extension_ea(extension: ET.Element | None) -> tuple[dict[str, str], dict[str, dict]]:
+    """Tipos que EA escribe en texto plano en su extensión, indexados por el
+    id del elemento del modelo UML al que corresponden:
+    - atributos: {id_atributo: tipo}
+    - operaciones: {id_operacion: {"retorno": tipo | None,
+                                   "params": [(id_parametro, tipo, nombre | None)]}}
+    """
+    tipos_atributos: dict[str, str] = {}
+    operaciones: dict[str, dict] = {}
+    elementos = extension.find("elements") if extension is not None else None
+    if elementos is None:
+        return tipos_atributos, operaciones
+
+    for attr_elem in elementos.iter("attribute"):
+        props = attr_elem.find("properties")
+        if attr_elem.get(XMI_IDREF) and props is not None and props.get("type"):
+            tipos_atributos[attr_elem.get(XMI_IDREF)] = props.get("type")
+
+    for op_elem in elementos.iter("operation"):
+        if not op_elem.get(XMI_IDREF):
+            continue
+        tipo_elem = op_elem.find("type")
+        params = []
+        params_container = op_elem.find("parameters")
+        if params_container is not None:
+            for param_elem in params_container.findall("parameter"):
+                props = param_elem.find("properties")
+                if props is not None and props.get("ck") == "return":
+                    continue
+                params.append(
+                    (
+                        param_elem.get(XMI_IDREF),
+                        props.get("type", "") if props is not None else "",
+                        param_elem.get("name"),
+                    )
+                )
+        operaciones[op_elem.get(XMI_IDREF)] = {
+            "retorno": (tipo_elem.get("type") or None) if tipo_elem is not None else None,
+            "params": params,
+        }
+    return tipos_atributos, operaciones
+
+
+def _agregar_extension_ea(xmi: ET.Element, nodes: list[dict], ids_clases_asociacion: set[str]) -> None:
+    """Bloque propietario <xmi:Extension extender="Enterprise Architect">:
+    EA ignora los <type xmi:idref> hacia uml:PrimitiveType al importar y toma
+    de acá el tipo de cada atributo y el retorno/parámetros de cada operación.
+    Solo los elementos (clases); el layout y los conectores no viajan."""
+    extension = ET.SubElement(xmi, f"{{{NS_XMI}}}Extension")
+    extension.set("extender", "Enterprise Architect")
+    extension.set("extenderID", "6.5")
+    elementos = ET.SubElement(extension, "elements")
+
+    for node in nodes:
+        elem = ET.SubElement(elementos, "element")
+        elem.set(XMI_IDREF, node["id"])
+        tipo_clase = node["data"]["tipoClase"]
+        elem.set(
+            XMI_TYPE,
+            "uml:AssociationClass" if node["id"] in ids_clases_asociacion else _METACLASE_UML[tipo_clase],
+        )
+        elem.set("name", node["data"]["nombre"])
+        if tipo_clase == "abstracta":
+            ET.SubElement(elem, "properties").set("isAbstract", "true")
+
+        atributos = ET.SubElement(elem, "attributes")
+        for atributo in node["data"]["atributos"]:
+            attr_elem = ET.SubElement(atributos, "attribute")
+            attr_elem.set(XMI_IDREF, atributo["id"])
+            attr_elem.set("name", atributo["texto"])
+            attr_elem.set("scope", _VISIBILIDAD_A_SCOPE_EA[atributo["visibilidad"]])
+            ET.SubElement(attr_elem, "properties").set("type", atributo["tipo"] or "")
+
+        operaciones = ET.SubElement(elem, "operations")
+        for metodo in node["data"]["metodos"]:
+            nombre, parametros, retorno = _firma_de_metodo(metodo)
+            op_elem = ET.SubElement(operaciones, "operation")
+            op_elem.set(XMI_IDREF, metodo["id"])
+            op_elem.set("name", nombre)
+            op_elem.set("scope", _VISIBILIDAD_A_SCOPE_EA[metodo["visibilidad"]])
+            if retorno:
+                ET.SubElement(op_elem, "type").set("type", retorno)
+            if parametros:
+                params_elem = ET.SubElement(op_elem, "parameters")
+                for pos, (nombre_param, tipo_param) in enumerate(parametros):
+                    param_elem = ET.SubElement(params_elem, "parameter")
+                    param_elem.set(XMI_IDREF, f"{metodo['id']}-p{pos}")
+                    props = ET.SubElement(param_elem, "properties")
+                    props.set("pos", str(pos))
+                    props.set("type", tipo_param)
+                    props.set("ck", "in")
+
+
+def _firma_de_metodo(metodo: dict) -> tuple[str, list[tuple[str, str]], str | None]:
+    """Firma del método para exportar: lo que diga su texto y, si el texto no
+    trae retorno, el `tipo` del ítem (algunos orígenes lo cargan ahí)."""
+    nombre, parametros, retorno = _parsear_firma(metodo["texto"])
+    return nombre, parametros, retorno or (metodo.get("tipo") or "").strip() or None
+
+
+def _texto_de_operacion(op_elem: ET.Element, tipos_primitivos: dict[str, str], operaciones_ea: dict[str, dict]) -> str:
+    """Reconstruye "nombre(param: tipo): retorno" a partir de los
+    ownedParameter de la operación (y de la extensión de EA para los tipos
+    que no se resuelven en el modelo). Un `name` que ya trae paréntesis es
+    de un XMI exportado antes de este cambio (firma completa en el nombre) y
+    se deja tal cual."""
+    nombre = op_elem.get("name", "")
+    if "(" in nombre:
+        return nombre
+
+    firma_ea = operaciones_ea.get(op_elem.get(XMI_ID), {"retorno": None, "params": []})
+    tipos_params_ea = {param_id: tipo for param_id, tipo, _ in firma_ea["params"] if param_id}
+
+    parametros = []
+    retorno = None
+    for param_elem in op_elem.findall("ownedParameter"):
+        if param_elem.get("direction") == "return":
+            retorno = _nombre_tipo(_ref_tipo(param_elem), tipos_primitivos, firma_ea["retorno"]) or None
+            continue
+        tipo = _nombre_tipo(_ref_tipo(param_elem), tipos_primitivos, tipos_params_ea.get(param_elem.get(XMI_ID)))
+        parametros.append((param_elem.get("name") or f"p{len(parametros)}", tipo))
+
+    return _armar_firma(nombre, parametros, retorno or firma_ea["retorno"])
+
+
+def _contenido_desde_extension_ea(extension: ET.Element, nombres_parametros: dict[str, str] | None = None) -> dict | None:
     """Lector alternativo para XMI real de Enterprise Architect: en vez de
     resolver las referencias cruzadas por xmi:id/xmi:idref del <uml:Model>
     formal (que EA no expone de la forma en que este módulo la espera), lee
@@ -171,11 +360,13 @@ def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
     elementos = extension.find("elements")
     if elementos is None:
         return None
+    _, operaciones_ea = _indice_extension_ea(extension)
+    nombres_parametros = nombres_parametros or {}
 
     ids_clases: set[str] = set()
     nodes = []
     for elem in elementos.findall("element"):
-        if elem.get(XMI_TYPE) not in ("uml:Class", "uml:AssociationClass"):
+        if elem.get(XMI_TYPE) not in _METACLASES_DE_NODO:
             continue
         clase_id = elem.get(XMI_IDREF)
         nombre = elem.get("name")
@@ -201,12 +392,20 @@ def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
         ops_container = elem.find("operations")
         if ops_container is not None:
             for op_elem in ops_container.findall("operation"):
+                nombre_op = op_elem.get("name", "")
+                firma = operaciones_ea.get(op_elem.get(XMI_IDREF))
+                if firma is not None and "(" not in nombre_op:
+                    parametros = [
+                        (nombres_parametros.get(param_id) or nombre_param or f"p{pos}", tipo_param)
+                        for pos, (param_id, tipo_param, nombre_param) in enumerate(firma["params"])
+                    ]
+                    nombre_op = _armar_firma(nombre_op, parametros, firma["retorno"])
                 metodos.append(
                     {
                         "id": op_elem.get(XMI_IDREF) or f"{clase_id}-op-{len(metodos)}",
                         "visibilidad": _visibilidad_ea(op_elem.get("scope")),
                         "tipo": "",
-                        "texto": op_elem.get("name", ""),
+                        "texto": nombre_op,
                     }
                 )
 
@@ -216,7 +415,12 @@ def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
                 "id": clase_id,
                 "type": "clase",
                 "position": {"x": 80 + columna * 260, "y": 80 + fila * 220},
-                "data": {"nombre": nombre, "atributos": atributos, "metodos": metodos},
+                "data": {
+                    "nombre": nombre,
+                    "tipoClase": _tipo_clase_desde_xmi(elem.get(XMI_TYPE), _abstracta_ea(elem)),
+                    "atributos": atributos,
+                    "metodos": metodos,
+                },
             }
         )
 
@@ -243,7 +447,8 @@ def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
                 edge_id = f"{edge_id}-{len(edges)}"
             ids_edges.add(edge_id)
 
-            if ea_type == "Generalization":
+            # EA escribe "Realisation" (ortografía británica) para la realización.
+            if ea_type in ("Generalization", "Realisation", "Realization"):
                 edges.append(
                     {
                         "id": edge_id,
@@ -251,7 +456,7 @@ def _contenido_desde_extension_ea(extension: ET.Element) -> dict | None:
                         "target": target_id,
                         "type": "relacion",
                         "data": {
-                            "tipo": "herencia",
+                            "tipo": "herencia" if ea_type == "Generalization" else "realizacion",
                             "multiplicidadOrigen": None,
                             "multiplicidadDestino": None,
                             "nombre": None,
@@ -314,13 +519,23 @@ def contenido_a_xmi(contenido: dict, nombre_diagrama: str) -> str:
 
     xmi = ET.Element(f"{{{NS_XMI}}}XMI")
     xmi.set(f"{{{NS_XMI}}}version", "2.1")
+    # Sin esta marca EA ignora el bloque <xmi:Extension> (y con él los tipos).
+    documentacion = ET.SubElement(xmi, f"{{{NS_XMI}}}Documentation")
+    documentacion.set("exporter", "Enterprise Architect")
+    documentacion.set("exporterVersion", "6.5")
     modelo = ET.SubElement(xmi, f"{{{NS_UML}}}Model")
     modelo.set(XMI_ID, "modelo-diagrama")
     modelo.set("name", nombre_diagrama or "Diagrama")
 
     tipos_primitivos: dict[str, str] = {}
+    ids_por_nombre_clase: dict[str, str] = {}
+    for node in nodes:
+        ids_por_nombre_clase.setdefault(node["data"]["nombre"].strip(), node["id"])
 
-    def id_tipo_primitivo(nombre_tipo: str) -> str:
+    def id_tipo(nombre_tipo: str) -> str:
+        # Un tipo que es una clase del diagrama referencia la clase, no un PrimitiveType.
+        if nombre_tipo.strip() in ids_por_nombre_clase:
+            return ids_por_nombre_clase[nombre_tipo.strip()]
         if nombre_tipo not in tipos_primitivos:
             tipos_primitivos[nombre_tipo] = f"tipo-{_slug(nombre_tipo)}"
         return tipos_primitivos[nombre_tipo]
@@ -335,26 +550,62 @@ def contenido_a_xmi(contenido: dict, nombre_diagrama: str) -> str:
     for node in nodes:
         clase = ET.SubElement(modelo, "packagedElement")
         es_clase_asociacion = node["id"] in relacion_de_clase_asociacion
-        clase.set(XMI_TYPE, "uml:AssociationClass" if es_clase_asociacion else "uml:Class")
+        tipo_clase = node["data"]["tipoClase"]
+        clase.set(XMI_TYPE, "uml:AssociationClass" if es_clase_asociacion else _METACLASE_UML[tipo_clase])
         clase.set(XMI_ID, node["id"])
         clase.set("name", node["data"]["nombre"])
+        if tipo_clase == "abstracta":
+            clase.set("isAbstract", "true")
         elementos_clase[node["id"]] = clase
 
-        for atributo in node["data"]["atributos"]:
+        # En una enumeración el compartimento de atributos son sus literales.
+        es_enumeracion = tipo_clase == "enumeracion" and not es_clase_asociacion
+        literales = node["data"]["atributos"] if es_enumeracion else []
+        atributos = [] if es_enumeracion else node["data"]["atributos"]
+
+        for literal in literales:
+            lit_elem = ET.SubElement(clase, "ownedLiteral")
+            lit_elem.set(XMI_TYPE, "uml:EnumerationLiteral")
+            lit_elem.set(XMI_ID, literal["id"])
+            lit_elem.set("name", literal["texto"])
+
+        for atributo in atributos:
             attr_elem = ET.SubElement(clase, "ownedAttribute")
             attr_elem.set(XMI_TYPE, "uml:Property")
             attr_elem.set(XMI_ID, atributo["id"])
             attr_elem.set("name", atributo["texto"])
             attr_elem.set("visibility", _VISIBILIDAD_A_UML[atributo["visibilidad"]])
+            if atributo["estatico"]:
+                attr_elem.set("isStatic", "true")
             if atributo["tipo"]:
-                _agregar_ref_tipo(attr_elem, id_tipo_primitivo(atributo["tipo"]))
+                _agregar_ref_tipo(attr_elem, id_tipo(atributo["tipo"]))
 
         for metodo in node["data"]["metodos"]:
+            # name = solo el nombre: con la firma completa EA muestra
+            # "anular(): void()" porque le agrega su propio "()".
+            nombre, parametros, retorno = _firma_de_metodo(metodo)
             op_elem = ET.SubElement(clase, "ownedOperation")
             op_elem.set(XMI_TYPE, "uml:Operation")
             op_elem.set(XMI_ID, metodo["id"])
-            op_elem.set("name", metodo["texto"])
+            op_elem.set("name", nombre)
             op_elem.set("visibility", _VISIBILIDAD_A_UML[metodo["visibilidad"]])
+            if metodo["estatico"]:
+                op_elem.set("isStatic", "true")
+            for pos, (nombre_param, tipo_param) in enumerate(parametros):
+                param_elem = ET.SubElement(op_elem, "ownedParameter")
+                param_elem.set(XMI_TYPE, "uml:Parameter")
+                param_elem.set(XMI_ID, f"{metodo['id']}-p{pos}")
+                param_elem.set("name", nombre_param)
+                param_elem.set("direction", "in")
+                if tipo_param:
+                    _agregar_ref_tipo(param_elem, id_tipo(tipo_param))
+            if retorno:
+                ret_elem = ET.SubElement(op_elem, "ownedParameter")
+                ret_elem.set(XMI_TYPE, "uml:Parameter")
+                ret_elem.set(XMI_ID, f"{metodo['id']}-ret")
+                ret_elem.set("name", "return")
+                ret_elem.set("direction", "return")
+                _agregar_ref_tipo(ret_elem, id_tipo(retorno))
 
     for nombre_tipo, id_tipo in tipos_primitivos.items():
         tipo_elem = ET.SubElement(modelo, "packagedElement")
@@ -374,9 +625,11 @@ def contenido_a_xmi(contenido: dict, nombre_diagrama: str) -> str:
             gen_elem.set("general", destino_id)
             continue
 
-        if tipo == "dependencia":
+        if tipo in ("dependencia", "realizacion"):
+            # uml:Realization es una especialización de uml:Dependency en UML 2.5:
+            # mismo formato (client = el que implementa, supplier = el realizado).
             dep_elem = ET.SubElement(modelo, "packagedElement")
-            dep_elem.set(XMI_TYPE, "uml:Dependency")
+            dep_elem.set(XMI_TYPE, "uml:Dependency" if tipo == "dependencia" else "uml:Realization")
             dep_elem.set(XMI_ID, edge["id"])
             if data["nombre"]:
                 dep_elem.set("name", data["nombre"])
@@ -398,6 +651,8 @@ def contenido_a_xmi(contenido: dict, nombre_diagrama: str) -> str:
             assoc_elem.set("name", data["nombre"])
         _agregar_extremos(assoc_elem, edge)
 
+    _agregar_extension_ea(xmi, nodes, set(relacion_de_clase_asociacion))
+
     ET.indent(xmi, space="  ")
     return ET.tostring(xmi, encoding="unicode", xml_declaration=True)
 
@@ -417,12 +672,19 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
     for elem in modelo.findall("packagedElement"):
         if elem.get(XMI_TYPE) == "uml:PrimitiveType":
             tipos_primitivos[elem.get(XMI_ID)] = elem.get("name", "")
+    # Los tipos que son clases del diagrama referencian el xmi:id de la clase.
+    for elem in modelo.findall("packagedElement"):
+        if elem.get(XMI_TYPE) in _METACLASES_DE_NODO and elem.get(XMI_ID) and elem.get("name"):
+            tipos_primitivos.setdefault(elem.get(XMI_ID), elem.get("name"))
+
+    extension = xmi.find(f"{{{NS_XMI}}}Extension")
+    tipos_atributos_ea, operaciones_ea = _indice_extension_ea(extension)
 
     nodes = []
     ids_nodos = set()
     generalizaciones = []  # (edge_id, origen_id, destino_id)
     for elem in modelo.findall("packagedElement"):
-        if elem.get(XMI_TYPE) not in ("uml:Class", "uml:AssociationClass"):
+        if elem.get(XMI_TYPE) not in _METACLASES_DE_NODO:
             continue
         clase_id = elem.get(XMI_ID)
         nombre = elem.get("name")
@@ -433,14 +695,27 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
         ids_nodos.add(clase_id)
 
         atributos = []
+        for lit_elem in elem.findall("ownedLiteral"):
+            atributos.append(
+                {
+                    "id": lit_elem.get(XMI_ID) or f"{clase_id}-lit-{len(atributos)}",
+                    "visibilidad": "publico",
+                    "tipo": "",
+                    "texto": lit_elem.get("name", ""),
+                }
+            )
+
         for attr_elem in elem.findall("ownedAttribute"):
             visibilidad = _VISIBILIDAD_DESDE_UML.get(attr_elem.get("visibility"), "publico")
             atributos.append(
                 {
                     "id": attr_elem.get(XMI_ID) or f"{clase_id}-attr-{len(atributos)}",
                     "visibilidad": visibilidad,
-                    "tipo": tipos_primitivos.get(_ref_tipo(attr_elem), ""),
+                    "tipo": _nombre_tipo(
+                        _ref_tipo(attr_elem), tipos_primitivos, tipos_atributos_ea.get(attr_elem.get(XMI_ID))
+                    ),
                     "texto": attr_elem.get("name", ""),
+                    "estatico": attr_elem.get("isStatic") == "true",
                 }
             )
 
@@ -452,7 +727,8 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
                     "id": op_elem.get(XMI_ID) or f"{clase_id}-op-{len(metodos)}",
                     "visibilidad": visibilidad,
                     "tipo": "",
-                    "texto": op_elem.get("name", ""),
+                    "texto": _texto_de_operacion(op_elem, tipos_primitivos, operaciones_ea),
+                    "estatico": op_elem.get("isStatic") == "true",
                 }
             )
 
@@ -462,7 +738,12 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
                 "id": clase_id,
                 "type": "clase",
                 "position": {"x": 80 + columna * 260, "y": 80 + fila * 220},
-                "data": {"nombre": nombre, "atributos": atributos, "metodos": metodos},
+                "data": {
+                    "nombre": nombre,
+                    "tipoClase": _tipo_clase_desde_xmi(elem.get(XMI_TYPE), elem.get("isAbstract")),
+                    "atributos": atributos,
+                    "metodos": metodos,
+                },
             }
         )
 
@@ -498,13 +779,13 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
     for elem in modelo.findall("packagedElement"):
         tipo_xmi = elem.get(XMI_TYPE)
 
-        if tipo_xmi == "uml:Dependency":
+        if tipo_xmi in ("uml:Dependency", "uml:Realization", "uml:InterfaceRealization"):
             agregar_edge(
                 elem.get(XMI_ID),
                 elem.get("client"),
                 elem.get("supplier"),
                 {
-                    "tipo": "dependencia",
+                    "tipo": "dependencia" if tipo_xmi == "uml:Dependency" else "realizacion",
                     "multiplicidadOrigen": None,
                     "multiplicidadDestino": None,
                     "nombre": elem.get("name"),
@@ -564,9 +845,11 @@ def xmi_a_contenido(archivo_bytes: bytes) -> dict:
         )
 
     if not nodes:
-        extension = xmi.find(f"{{{NS_XMI}}}Extension")
         if extension is not None:
-            resultado_ea = _contenido_desde_extension_ea(extension)
+            nombres_parametros = {
+                p.get(XMI_ID): p.get("name") for p in xmi.iter("ownedParameter") if p.get(XMI_ID) and p.get("name")
+            }
+            resultado_ea = _contenido_desde_extension_ea(extension, nombres_parametros)
             if resultado_ea is not None:
                 return resultado_ea
 
