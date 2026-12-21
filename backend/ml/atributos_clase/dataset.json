@@ -1,0 +1,4455 @@
+[
+ {
+  "dominio": "biblioteca",
+  "clase": "Libro",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "titulo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "isbn",
+    "tipo": "String"
+   },
+   {
+    "nombre": "editorial",
+    "tipo": "String"
+   },
+   {
+    "nombre": "anioPublicacion",
+    "tipo": "int"
+   },
+   {
+    "nombre": "numeroPaginas",
+    "tipo": "int"
+   },
+   {
+    "nombre": "idioma",
+    "tipo": "String"
+   },
+   {
+    "nombre": "edicion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "disponible",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Autor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nacionalidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "biografia",
+    "tipo": "String"
+   },
+   {
+    "nombre": "seudonimo",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Socio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaAlta",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "activo",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Prestamo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaPrestamo",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaDevolucion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaDevolucionReal",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "diasPrestamo",
+    "tipo": "int"
+   },
+   {
+    "nombre": "devuelto",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Ejemplar",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigoBarras",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ubicacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaAdquisicion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "disponible",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Multa",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "motivo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaGeneracion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "pagada",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "fechaPago",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Categoria",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Reserva",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaReserva",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "atendida",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Producto",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "int"
+   },
+   {
+    "nombre": "talla",
+    "tipo": "String"
+   },
+   {
+    "nombre": "color",
+    "tipo": "String"
+   },
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "puntosAcumulados",
+    "tipo": "int"
+   },
+   {
+    "nombre": "fechaRegistro",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Venta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "subtotal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "descuento",
+    "tipo": "double"
+   },
+   {
+    "nombre": "metodoPago",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "numeroFactura",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "DetalleVenta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "cantidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precioUnitario",
+    "tipo": "double"
+   },
+   {
+    "nombre": "subtotal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "descuento",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Proveedor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "razonSocial",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nit",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "contacto",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Empleado",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "cargo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sueldo",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "activo",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "tienda_ropa",
+  "clase": "Categoria",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "temporada",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Vehiculo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "modelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "int"
+   },
+   {
+    "nombre": "color",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "numeroChasis",
+    "tipo": "String"
+   },
+   {
+    "nombre": "kilometraje",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Automovil",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "modelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "int"
+   },
+   {
+    "nombre": "color",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "kilometraje",
+    "tipo": "int"
+   },
+   {
+    "nombre": "tipoCombustible",
+    "tipo": "String"
+   },
+   {
+    "nombre": "transmision",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "licenciaConducir",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Venta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "precioFinal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "formaPago",
+    "tipo": "String"
+   },
+   {
+    "nombre": "comision",
+    "tipo": "double"
+   },
+   {
+    "nombre": "financiado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Vendedor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "comision",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "Financiamiento",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "montoFinanciado",
+    "tipo": "double"
+   },
+   {
+    "nombre": "tasaInteres",
+    "tipo": "double"
+   },
+   {
+    "nombre": "plazoMeses",
+    "tipo": "int"
+   },
+   {
+    "nombre": "cuotaMensual",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "aprobado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "concesionaria",
+  "clase": "PruebaManejo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "observaciones",
+    "tipo": "String"
+   },
+   {
+    "nombre": "realizada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "Paciente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "sexo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "grupoSanguineo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "alergias",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "Medico",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "matricula",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especialidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "consultorio",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "Cita",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "motivo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "confirmada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "Consulta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "motivo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "diagnostico",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tratamiento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "peso",
+    "tipo": "double"
+   },
+   {
+    "nombre": "temperatura",
+    "tipo": "double"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "Receta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "indicaciones",
+    "tipo": "String"
+   },
+   {
+    "nombre": "medicamento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "dosis",
+    "tipo": "String"
+   },
+   {
+    "nombre": "duracionDias",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "clinica",
+  "clase": "HistoriaClinica",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numeroHistoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaApertura",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "antecedentes",
+    "tipo": "String"
+   },
+   {
+    "nombre": "observaciones",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Estudiante",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "rude",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefonoTutor",
+    "tipo": "String"
+   },
+   {
+    "nombre": "curso",
+    "tipo": "String"
+   },
+   {
+    "nombre": "becado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Docente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especialidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Curso",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "paralelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "turno",
+    "tipo": "String"
+   },
+   {
+    "nombre": "gestion",
+    "tipo": "int"
+   },
+   {
+    "nombre": "cupo",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Materia",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sigla",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horasSemanales",
+    "tipo": "int"
+   },
+   {
+    "nombre": "area",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Calificacion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nota",
+    "tipo": "double"
+   },
+   {
+    "nombre": "trimestre",
+    "tipo": "int"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "observacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aprobado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Asistencia",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "presente",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "justificada",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "observacion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "colegio",
+  "clase": "Tutor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "parentesco",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Estudiante",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "registro",
+    "tipo": "String"
+   },
+   {
+    "nombre": "carrera",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "semestre",
+    "tipo": "int"
+   },
+   {
+    "nombre": "ppa",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Docente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "titulo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Materia",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "sigla",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "creditos",
+    "tipo": "int"
+   },
+   {
+    "nombre": "semestre",
+    "tipo": "int"
+   },
+   {
+    "nombre": "horasTeoricas",
+    "tipo": "int"
+   },
+   {
+    "nombre": "horasPracticas",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Inscripcion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "gestion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "notaFinal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "aprobada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Carrera",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "facultad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "duracionSemestres",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "universidad",
+  "clase": "Grupo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horario",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aula",
+    "tipo": "String"
+   },
+   {
+    "nombre": "cupoMaximo",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "hotel",
+  "clase": "Habitacion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "piso",
+    "tipo": "int"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precioNoche",
+    "tipo": "double"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tieneVista",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "hotel",
+  "clase": "Huesped",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "documento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nacionalidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "hotel",
+  "clase": "Reserva",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaCheckIn",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaCheckOut",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cantidadHuespedes",
+    "tipo": "int"
+   },
+   {
+    "nombre": "montoTotal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "adelanto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "hotel",
+  "clase": "ServicioHabitacion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "atendido",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "hotel",
+  "clase": "Factura",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "nit",
+    "tipo": "String"
+   },
+   {
+    "nombre": "razonSocial",
+    "tipo": "String"
+   },
+   {
+    "nombre": "pagada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "Plato",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tiempoPreparacion",
+    "tipo": "int"
+   },
+   {
+    "nombre": "disponible",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "esVegetariano",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "Mesa",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "int"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "ubicacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ocupada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "Pedido",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "paraLlevar",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "observaciones",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "DetallePedido",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "cantidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precioUnitario",
+    "tipo": "double"
+   },
+   {
+    "nombre": "subtotal",
+    "tipo": "double"
+   },
+   {
+    "nombre": "nota",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "Mesero",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "turno",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "restaurante",
+  "clase": "Ingrediente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "unidadMedida",
+    "tipo": "String"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "double"
+   },
+   {
+    "nombre": "costoUnitario",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ingresoMensual",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Cuenta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numeroCuenta",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipoCuenta",
+    "tipo": "String"
+   },
+   {
+    "nombre": "moneda",
+    "tipo": "String"
+   },
+   {
+    "nombre": "saldo",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaApertura",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "activa",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Transaccion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "concepto",
+    "tipo": "String"
+   },
+   {
+    "nombre": "saldoResultante",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Prestamo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "tasaInteres",
+    "tipo": "double"
+   },
+   {
+    "nombre": "plazoMeses",
+    "tipo": "int"
+   },
+   {
+    "nombre": "cuotaMensual",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaDesembolso",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aprobado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Tarjeta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "limiteCredito",
+    "tipo": "double"
+   },
+   {
+    "nombre": "bloqueada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "banco",
+  "clase": "Sucursal",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ciudad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horario",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "farmacia",
+  "clase": "Medicamento",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "principioActivo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "laboratorio",
+    "tipo": "String"
+   },
+   {
+    "nombre": "presentacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "int"
+   },
+   {
+    "nombre": "requiereReceta",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "farmacia",
+  "clase": "Lote",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaFabricacion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cantidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "farmacia",
+  "clase": "Venta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "metodoPago",
+    "tipo": "String"
+   },
+   {
+    "nombre": "conReceta",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "farmacia",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nit",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "farmacia",
+  "clase": "Proveedor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "razonSocial",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nit",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "gimnasio",
+  "clase": "Socio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "peso",
+    "tipo": "double"
+   },
+   {
+    "nombre": "altura",
+    "tipo": "double"
+   },
+   {
+    "nombre": "objetivo",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "gimnasio",
+  "clase": "Membresia",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "activa",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "gimnasio",
+  "clase": "Entrenador",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especialidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sueldo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "gimnasio",
+  "clase": "Clase",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horario",
+    "tipo": "String"
+   },
+   {
+    "nombre": "cupo",
+    "tipo": "int"
+   },
+   {
+    "nombre": "duracionMinutos",
+    "tipo": "int"
+   },
+   {
+    "nombre": "sala",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "gimnasio",
+  "clase": "Pago",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "metodoPago",
+    "tipo": "String"
+   },
+   {
+    "nombre": "concepto",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "inmobiliaria",
+  "clase": "Inmueble",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "superficie",
+    "tipo": "double"
+   },
+   {
+    "nombre": "dormitorios",
+    "tipo": "int"
+   },
+   {
+    "nombre": "banios",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "amueblado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "inmobiliaria",
+  "clase": "Propietario",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "inmobiliaria",
+  "clase": "Contrato",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "deposito",
+    "tipo": "double"
+   },
+   {
+    "nombre": "vigente",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "inmobiliaria",
+  "clase": "Visita",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "comentario",
+    "tipo": "String"
+   },
+   {
+    "nombre": "interesado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "inmobiliaria",
+  "clase": "Agente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "comision",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "aerolinea",
+  "clase": "Vuelo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "origen",
+    "tipo": "String"
+   },
+   {
+    "nombre": "destino",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaSalida",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "horaSalida",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "duracionMinutos",
+    "tipo": "int"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "aerolinea",
+  "clase": "Pasajero",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "pasaporte",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nacionalidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "aerolinea",
+  "clase": "Boleto",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "asiento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "clase",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaEmision",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "equipajeIncluido",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "aerolinea",
+  "clase": "Avion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "matricula",
+    "tipo": "String"
+   },
+   {
+    "nombre": "modelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fabricante",
+    "tipo": "String"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "anioFabricacion",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "aerolinea",
+  "clase": "Aeropuerto",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigoIata",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ciudad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "pais",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "transporte_buses",
+  "clase": "Bus",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "modelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "int"
+   },
+   {
+    "nombre": "tieneAireAcondicionado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "transporte_buses",
+  "clase": "Chofer",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "licencia",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaContratacion",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "transporte_buses",
+  "clase": "Ruta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "origen",
+    "tipo": "String"
+   },
+   {
+    "nombre": "destino",
+    "tipo": "String"
+   },
+   {
+    "nombre": "distanciaKm",
+    "tipo": "double"
+   },
+   {
+    "nombre": "duracionHoras",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "transporte_buses",
+  "clase": "Viaje",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "horaSalida",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "horaLlegada",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "transporte_buses",
+  "clase": "Pasaje",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numeroAsiento",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaCompra",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "nombrePasajero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ciPasajero",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "veterinaria",
+  "clase": "Mascota",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especie",
+    "tipo": "String"
+   },
+   {
+    "nombre": "raza",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sexo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "peso",
+    "tipo": "double"
+   },
+   {
+    "nombre": "color",
+    "tipo": "String"
+   },
+   {
+    "nombre": "esterilizado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "veterinaria",
+  "clase": "Duenio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "veterinaria",
+  "clase": "Veterinario",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "matricula",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especialidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "veterinaria",
+  "clase": "Consulta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "motivo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "diagnostico",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tratamiento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "peso",
+    "tipo": "double"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "veterinaria",
+  "clase": "Vacuna",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaAplicacion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaProxima",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "lote",
+    "tipo": "String"
+   },
+   {
+    "nombre": "dosis",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "cine",
+  "clase": "Pelicula",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "titulo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "director",
+    "tipo": "String"
+   },
+   {
+    "nombre": "genero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "duracion",
+    "tipo": "int"
+   },
+   {
+    "nombre": "clasificacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "idioma",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaEstreno",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "sinopsis",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "cine",
+  "clase": "Sala",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "int"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "es3d",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "cine",
+  "clase": "Funcion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "idioma",
+    "tipo": "String"
+   },
+   {
+    "nombre": "subtitulada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "cine",
+  "clase": "Entrada",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numeroButaca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fila",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaCompra",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "cine",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "puntos",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Empleado",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cargo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sueldo",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estadoCivil",
+    "tipo": "String"
+   },
+   {
+    "nombre": "activo",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Departamento",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ubicacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "presupuesto",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Contrato",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "salario",
+    "tipo": "double"
+   },
+   {
+    "nombre": "vigente",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Vacacion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "dias",
+    "tipo": "int"
+   },
+   {
+    "nombre": "aprobada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Planilla",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "mes",
+    "tipo": "int"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "int"
+   },
+   {
+    "nombre": "totalGanado",
+    "tipo": "double"
+   },
+   {
+    "nombre": "descuentos",
+    "tipo": "double"
+   },
+   {
+    "nombre": "liquidoPagable",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaPago",
+    "tipo": "Date"
+   }
+  ]
+ },
+ {
+  "dominio": "recursos_humanos",
+  "clase": "Cargo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "salarioBase",
+    "tipo": "double"
+   },
+   {
+    "nombre": "nivel",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "eventos",
+  "clase": "Evento",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "horaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "lugar",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aforo",
+    "tipo": "int"
+   },
+   {
+    "nombre": "precioEntrada",
+    "tipo": "double"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "eventos",
+  "clase": "Invitado",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "confirmado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "eventos",
+  "clase": "Organizador",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "empresa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "eventos",
+  "clase": "Entrada",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaCompra",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "usada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "eventos",
+  "clase": "Patrocinador",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aporte",
+    "tipo": "double"
+   },
+   {
+    "nombre": "contacto",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "taller_mecanico",
+  "clase": "Vehiculo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "modelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "anio",
+    "tipo": "int"
+   },
+   {
+    "nombre": "color",
+    "tipo": "String"
+   },
+   {
+    "nombre": "kilometraje",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "taller_mecanico",
+  "clase": "OrdenTrabajo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaIngreso",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaEntrega",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "descripcionFalla",
+    "tipo": "String"
+   },
+   {
+    "nombre": "diagnostico",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "costoTotal",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "taller_mecanico",
+  "clase": "Mecanico",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "especialidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "taller_mecanico",
+  "clase": "Repuesto",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "taller_mecanico",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "supermercado",
+  "clase": "Producto",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "codigoBarras",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "int"
+   },
+   {
+    "nombre": "marca",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaVencimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "perecible",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "supermercado",
+  "clase": "Caja",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "int"
+   },
+   {
+    "nombre": "cajero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "montoApertura",
+    "tipo": "double"
+   },
+   {
+    "nombre": "montoCierre",
+    "tipo": "double"
+   },
+   {
+    "nombre": "abierta",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "supermercado",
+  "clase": "Venta",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "iva",
+    "tipo": "double"
+   },
+   {
+    "nombre": "metodoPago",
+    "tipo": "String"
+   },
+   {
+    "nombre": "numeroTicket",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "supermercado",
+  "clase": "Proveedor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "razonSocial",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nit",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "supermercado",
+  "clase": "Promocion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descuento",
+    "tipo": "double"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "activa",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "delivery",
+  "clase": "Pedido",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "direccionEntrega",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "total",
+    "tipo": "double"
+   },
+   {
+    "nombre": "costoEnvio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "pagoEnEfectivo",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "delivery",
+  "clase": "Repartidor",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "vehiculo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "disponible",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "calificacion",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "delivery",
+  "clase": "Comercio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horario",
+    "tipo": "String"
+   },
+   {
+    "nombre": "abierto",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "delivery",
+  "clase": "Cliente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "referencia",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "delivery",
+  "clase": "Envio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaSalida",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaEntrega",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "distanciaKm",
+    "tipo": "double"
+   },
+   {
+    "nombre": "codigoSeguimiento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "entregado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "seguros",
+  "clase": "Poliza",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "prima",
+    "tipo": "double"
+   },
+   {
+    "nombre": "sumaAsegurada",
+    "tipo": "double"
+   },
+   {
+    "nombre": "vigente",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "seguros",
+  "clase": "Asegurado",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "seguros",
+  "clase": "Siniestro",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "montoReclamado",
+    "tipo": "double"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "aprobado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "seguros",
+  "clase": "Beneficiario",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "parentesco",
+    "tipo": "String"
+   },
+   {
+    "nombre": "porcentaje",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "agricultura",
+  "clase": "Parcela",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ubicacion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "hectareas",
+    "tipo": "double"
+   },
+   {
+    "nombre": "tipoSuelo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "sistemaRiego",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "agricultura",
+  "clase": "Cultivo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "variedad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaSiembra",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaCosecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "rendimiento",
+    "tipo": "double"
+   },
+   {
+    "nombre": "esOrganico",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "agricultura",
+  "clase": "Cosecha",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cantidadToneladas",
+    "tipo": "double"
+   },
+   {
+    "nombre": "calidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precioVenta",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "agricultura",
+  "clase": "Insumo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "cantidad",
+    "tipo": "double"
+   },
+   {
+    "nombre": "unidad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "red_social",
+  "clase": "Usuario",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombreUsuario",
+    "tipo": "String"
+   },
+   {
+    "nombre": "email",
+    "tipo": "String"
+   },
+   {
+    "nombre": "contrasenia",
+    "tipo": "String"
+   },
+   {
+    "nombre": "biografia",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fotoPerfil",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaRegistro",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "verificado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "red_social",
+  "clase": "Publicacion",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "contenido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cantidadLikes",
+    "tipo": "int"
+   },
+   {
+    "nombre": "cantidadComentarios",
+    "tipo": "int"
+   },
+   {
+    "nombre": "urlImagen",
+    "tipo": "String"
+   },
+   {
+    "nombre": "editada",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "red_social",
+  "clase": "Comentario",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "texto",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "cantidadLikes",
+    "tipo": "int"
+   },
+   {
+    "nombre": "editado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "red_social",
+  "clase": "Mensaje",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "contenido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaEnvio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "leido",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "parqueo",
+  "clase": "Espacio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "nivel",
+    "tipo": "String"
+   },
+   {
+    "nombre": "tipo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ocupado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "parqueo",
+  "clase": "Ticket",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "numero",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "horaEntrada",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "horaSalida",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "monto",
+    "tipo": "double"
+   },
+   {
+    "nombre": "pagado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "parqueo",
+  "clase": "Tarifa",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "tipoVehiculo",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precioHora",
+    "tipo": "double"
+   },
+   {
+    "nombre": "precioNoche",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "parqueo",
+  "clase": "Abonado",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "montoMensual",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "torneo_deportivo",
+  "clase": "Equipo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ciudad",
+    "tipo": "String"
+   },
+   {
+    "nombre": "entrenador",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaFundacion",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "puntos",
+    "tipo": "int"
+   }
+  ]
+ },
+ {
+  "dominio": "torneo_deportivo",
+  "clase": "Jugador",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "posicion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "numeroCamiseta",
+    "tipo": "int"
+   },
+   {
+    "nombre": "estatura",
+    "tipo": "double"
+   },
+   {
+    "nombre": "lesionado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "torneo_deportivo",
+  "clase": "Partido",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "hora",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "estadio",
+    "tipo": "String"
+   },
+   {
+    "nombre": "golesLocal",
+    "tipo": "int"
+   },
+   {
+    "nombre": "golesVisitante",
+    "tipo": "int"
+   },
+   {
+    "nombre": "jornada",
+    "tipo": "int"
+   },
+   {
+    "nombre": "finalizado",
+    "tipo": "boolean"
+   }
+  ]
+ },
+ {
+  "dominio": "torneo_deportivo",
+  "clase": "Arbitro",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "apellido",
+    "tipo": "String"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "torneo_deportivo",
+  "clase": "Torneo",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaInicio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaFin",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "premio",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "logistica",
+  "clase": "Paquete",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "codigoSeguimiento",
+    "tipo": "String"
+   },
+   {
+    "nombre": "peso",
+    "tipo": "double"
+   },
+   {
+    "nombre": "volumen",
+    "tipo": "double"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fragil",
+    "tipo": "boolean"
+   },
+   {
+    "nombre": "valorDeclarado",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "logistica",
+  "clase": "Envio",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "fechaEnvio",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "fechaEstimadaEntrega",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "direccionOrigen",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccionDestino",
+    "tipo": "String"
+   },
+   {
+    "nombre": "estado",
+    "tipo": "String"
+   },
+   {
+    "nombre": "costo",
+    "tipo": "double"
+   }
+  ]
+ },
+ {
+  "dominio": "logistica",
+  "clase": "Almacen",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "capacidad",
+    "tipo": "int"
+   },
+   {
+    "nombre": "ciudad",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "logistica",
+  "clase": "Transportista",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "empresa",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "placaVehiculo",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "logistica",
+  "clase": "Remitente",
+  "fuente": "armado",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Miembro",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": null
+   },
+   {
+    "nombre": "direccion",
+    "tipo": null
+   },
+   {
+    "nombre": "numeroDeTelefono",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Bibliotecario",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": null
+   },
+   {
+    "nombre": "direccion",
+    "tipo": null
+   },
+   {
+    "nombre": "numeroDeTelefono",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "Alerta",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "fechaDePublicacion",
+    "tipo": null
+   },
+   {
+    "nombre": "nombreDeLibro",
+    "tipo": null
+   },
+   {
+    "nombre": "fechaDeDevolucion",
+    "tipo": null
+   },
+   {
+    "nombre": "multa",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "usuario",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": null
+   },
+   {
+    "nombre": "telefono",
+    "tipo": null
+   },
+   {
+    "nombre": "correo",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "categoria",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": null
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "prestamo",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "fechaprestamo",
+    "tipo": null
+   },
+   {
+    "nombre": "estado",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "biblioteca",
+  "clase": "libro",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "titulo",
+    "tipo": null
+   },
+   {
+    "nombre": "autor",
+    "tipo": null
+   },
+   {
+    "nombre": "stock",
+    "tipo": null
+   }
+  ]
+ },
+ {
+  "dominio": "libreria",
+  "clase": "usuario",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "correoElectronico",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "direccion",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fechaNacimiento",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "rol",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "libreria",
+  "clase": "producto",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombreProducto",
+    "tipo": "String"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   },
+   {
+    "nombre": "stock",
+    "tipo": "int"
+   },
+   {
+    "nombre": "categoria",
+    "tipo": "String"
+   },
+   {
+    "nombre": "descripcion",
+    "tipo": "String"
+   }
+  ]
+ },
+ {
+  "dominio": "libreria",
+  "clase": "proveedor",
+  "fuente": "base_de_datos",
+  "atributos": [
+   {
+    "nombre": "nombre",
+    "tipo": "String"
+   },
+   {
+    "nombre": "telefono",
+    "tipo": "String"
+   },
+   {
+    "nombre": "ci",
+    "tipo": "String"
+   },
+   {
+    "nombre": "fecha",
+    "tipo": "Date"
+   },
+   {
+    "nombre": "precio",
+    "tipo": "double"
+   }
+  ]
+ }
+]

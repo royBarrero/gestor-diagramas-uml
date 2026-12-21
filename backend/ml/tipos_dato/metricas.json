@@ -1,0 +1,149 @@
+{
+  "fecha_entrenamiento": "2026-12-20T21:50:04",
+  "version_scikit_learn": "1.10.0",
+  "filas": 935,
+  "dominios": 28,
+  "dominios_test": [
+    "aerolinea",
+    "delivery",
+    "eventos",
+    "hotel",
+    "recursos_humanos",
+    "supermercado",
+    "transporte_buses"
+  ],
+  "etiquetas": [
+    "Date",
+    "String",
+    "boolean",
+    "double",
+    "int"
+  ],
+  "validacion_cruzada": {
+    "naive_bayes": {
+      "accuracy": 0.741,
+      "f1_macro": 0.74
+    },
+    "regresion_logistica": {
+      "accuracy": 0.818,
+      "f1_macro": 0.821
+    },
+    "svm_lineal": {
+      "accuracy": 0.815,
+      "f1_macro": 0.82
+    }
+  },
+  "modelo_elegido": "regresion_logistica",
+  "umbral_confianza": 0.75,
+  "test": {
+    "linea_base_todo_string": {
+      "accuracy": 0.329,
+      "f1_macro": 0.099
+    },
+    "linea_base_reglas_prefijo": {
+      "accuracy": 0.671,
+      "f1_macro": 0.66
+    },
+    "modelo": {
+      "accuracy": 0.824,
+      "f1_macro": 0.828
+    },
+    "modelo_solo_nombres_nunca_vistos": {
+      "cantidad": 221,
+      "accuracy": 0.824,
+      "f1_macro": 0.828
+    },
+    "con_umbral": {
+      "umbral": 0.75,
+      "cobertura": 0.55,
+      "precision_cubiertos": 0.951
+    }
+  },
+  "matriz_confusion": {
+    "etiquetas": [
+      "Date",
+      "String",
+      "boolean",
+      "double",
+      "int"
+    ],
+    "valores": [
+      [
+        34,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        60,
+        3,
+        5,
+        5
+      ],
+      [
+        0,
+        1,
+        31,
+        5,
+        0
+      ],
+      [
+        0,
+        8,
+        5,
+        25,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        1,
+        33
+      ]
+    ]
+  },
+  "errores_test": [
+    "numeroHabitacion (String -> int)",
+    "documentoHuesped (String -> double)",
+    "piso (String -> int)",
+    "adelanto (double -> String)",
+    "totalEstadia (double -> String)",
+    "cargoAdicional (double -> String)",
+    "depositoGarantia (double -> boolean)",
+    "cancelada (boolean -> double)",
+    "limpia (boolean -> double)",
+    "asiento (String -> double)",
+    "numeroPasaporte (String -> int)",
+    "aerolinea (String -> boolean)",
+    "equipajePermitido (int -> boolean)",
+    "distanciaKm (double -> String)",
+    "recargoCombustible (double -> String)",
+    "numeroBus (String -> int)",
+    "licenciaConducir (String -> double)",
+    "consumoCombustible (double -> String)",
+    "departamento (String -> double)",
+    "profesion (String -> double)",
+    "legajo (int -> String)",
+    "sueldoBasico (double -> boolean)",
+    "salario (double -> String)",
+    "bono (double -> String)",
+    "liquidoPagable (double -> boolean)",
+    "estaDeVacaciones (boolean -> String)",
+    "renuncio (boolean -> double)",
+    "organizador (String -> boolean)",
+    "aforo (int -> String)",
+    "numeroCaja (String -> int)",
+    "numeroTicket (int -> String)",
+    "iva (double -> boolean)",
+    "enPromocion (boolean -> double)",
+    "pesable (boolean -> double)",
+    "referencia (String -> boolean)",
+    "tiempoEstimado (int -> boolean)",
+    "numeroPedido (int -> String)",
+    "calificacionRepartidor (int -> double)",
+    "distanciaEntrega (double -> boolean)"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "fecha_entrenamiento": "2026-12-20T23:09:16",
+  "version_scikit_learn": "1.10.0",
+  "clases": 155,
+  "dominios": 28,
+  "dominios_test": [
+    "aerolinea",
+    "delivery",
+    "eventos",
+    "hotel",
+    "recursos_humanos",
+    "supermercado",
+    "transporte_buses"
+  ],
+  "validacion_cruzada_precision_at_6": {
+    "k=3 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=1": 0.179,
+    "k=3 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=2": 0.161,
+    "k=3 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=1": 0.187,
+    "k=3 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=2": 0.168,
+    "k=3 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=1": 0.187,
+    "k=3 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=2": 0.168,
+    "k=3 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=1": 0.191,
+    "k=3 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=2": 0.17,
+    "k=3 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=1": 0.181,
+    "k=3 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=2": 0.162,
+    "k=3 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=1": 0.185,
+    "k=3 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=2": 0.17,
+    "k=3 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=3 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=2": 0.17,
+    "k=3 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=1": 0.188,
+    "k=3 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=2": 0.171,
+    "k=3 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=1": 0.18,
+    "k=3 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=2": 0.162,
+    "k=3 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=1": 0.186,
+    "k=3 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=2": 0.17,
+    "k=3 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=3 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=2": 0.17,
+    "k=3 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=1": 0.184,
+    "k=3 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=2": 0.168,
+    "k=5 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=1": 0.179,
+    "k=5 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=5 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=1": 0.187,
+    "k=5 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=1": 0.187,
+    "k=5 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=1": 0.191,
+    "k=5 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=2": 0.176,
+    "k=5 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=1": 0.183,
+    "k=5 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=5 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=1": 0.185,
+    "k=5 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=5 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=1": 0.188,
+    "k=5 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=2": 0.176,
+    "k=5 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=1": 0.182,
+    "k=5 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=5 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=1": 0.186,
+    "k=5 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=5 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=5 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=1": 0.184,
+    "k=5 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=2": 0.174,
+    "k=8 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=1": 0.179,
+    "k=8 peso_contexto=0.0 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=8 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=1": 0.187,
+    "k=8 peso_contexto=0.0 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=1": 0.187,
+    "k=8 peso_contexto=0.0 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=1": 0.191,
+    "k=8 peso_contexto=0.0 peso_popularidad=2.0 soporte_minimo=2": 0.176,
+    "k=8 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=1": 0.183,
+    "k=8 peso_contexto=0.3 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=8 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=1": 0.185,
+    "k=8 peso_contexto=0.3 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=8 peso_contexto=0.3 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=1": 0.188,
+    "k=8 peso_contexto=0.3 peso_popularidad=2.0 soporte_minimo=2": 0.176,
+    "k=8 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=1": 0.182,
+    "k=8 peso_contexto=0.6 peso_popularidad=0.0 soporte_minimo=2": 0.167,
+    "k=8 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=1": 0.186,
+    "k=8 peso_contexto=0.6 peso_popularidad=0.5 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=1": 0.185,
+    "k=8 peso_contexto=0.6 peso_popularidad=1.0 soporte_minimo=2": 0.175,
+    "k=8 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=1": 0.184,
+    "k=8 peso_contexto=0.6 peso_popularidad=2.0 soporte_minimo=2": 0.174
+  },
+  "parametros": {
+    "k": 3,
+    "peso_contexto": 0.0,
+    "peso_popularidad": 2.0,
+    "soporte_minimo": 1,
+    "umbral_nombre": 0.4
+  },
+  "test": {
+    "linea_base_atributos_mas_comunes": {
+      "precision_at_6": 0.204,
+      "recall_at_6": 0.219,
+      "acierta_al_menos_2": 0.306,
+      "cobertura": 1.0
+    },
+    "modelo_sin_contexto": {
+      "precision_at_6": 0.162,
+      "recall_at_6": 0.184,
+      "acierta_al_menos_2": 0.278,
+      "cobertura": 0.472
+    },
+    "modelo": {
+      "precision_at_6": 0.162,
+      "recall_at_6": 0.184,
+      "acierta_al_menos_2": 0.278,
+      "cobertura": 0.472
+    },
+    "solo_clases_que_el_modelo_reconoce": {
+      "cantidad": 17,
+      "linea_base_atributos_mas_comunes": {
+        "precision_at_6": 0.186,
+        "recall_at_6": 0.203,
+        "acierta_al_menos_2": 0.294,
+        "cobertura": 1.0
+      },
+      "modelo": {
+        "precision_at_6": 0.343,
+        "recall_at_6": 0.39,
+        "acierta_al_menos_2": 0.588,
+        "cobertura": 1.0
+      }
+    }
+  },
+  "fuera_de_dominio_sin_sugerencias": "8/8",
+  "ejemplos": {
+    "Automovil | concesionaria venta de autos usados Cliente Venta": [
+      "precio:double",
+      "marca:String",
+      "placa:String",
+      "anio:int",
+      "color:String",
+      "modelo:String"
+    ],
+    "venta | Sistema Libreria usuario producto proveedor": [
+      "fecha:Date",
+      "total:double",
+      "metodoPago:String",
+      "estado:String",
+      "comision:double",
+      "descuento:double"
+    ],
+    "Cliente | banco Cuenta Transaccion": [
+      "nombre:String",
+      "telefono:String",
+      "apellido:String",
+      "ci:String",
+      "direccion:String",
+      "email:String"
+    ],
+    "Cliente | tienda de ropa Producto Venta": [
+      "nombre:String",
+      "telefono:String",
+      "apellido:String",
+      "ci:String",
+      "direccion:String",
+      "email:String"
+    ],
+    "Docente | colegio Estudiante Curso": [
+      "nombre:String",
+      "apellido:String",
+      "ci:String",
+      "email:String",
+      "telefono:String",
+      "categoria:String"
+    ],
+    "Dinosaurio | ": [],
+    "Planeta | ": [],
+    "Volcan | ": [],
+    "Galaxia | ": [],
+    "Unicornio | ": [],
+    "Meteorito | ": [],
+    "Dragon | ": [],
+    "Cometa | ": []
+  }
+}

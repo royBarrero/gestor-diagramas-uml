@@ -3,6 +3,7 @@ diagrama de clases (nodos, atributos, métodos y relaciones). CU08: creación
 de elementos del diagrama por comando de voz. CU09: digitalización de un
 diagrama a partir de una fotografía. CU10: exportación e importación de
 diagramas (JSON y XMI; la imagen es 100% client-side, ver useExportarImagen.js).
+CU14: sugerencia de atributos para una clase con el modelo propio (ml/atributos_clase).
 """
 
 import asyncio
@@ -21,9 +22,11 @@ from app.schemas.comando_voz import ComandoVozOut
 from app.schemas.diagrama import DiagramaActualizar, DiagramaOut
 from app.schemas.digitalizacion import DigitalizacionOut
 from app.schemas.exportacion import ImportacionOut
+from app.schemas.sugerencia_atributos import SugerirAtributosIn, SugerirAtributosOut
 from app.services import comando_voz as servicio_voz
 from app.services import digitalizacion_imagen as servicio_imagen
 from app.services import exportacion_diagrama as servicio_exportacion
+from app.services import sugerencia_atributos as servicio_atributos
 from app.services import xmi_diagrama as servicio_xmi
 from app.services.historial_cambios import registrar_en_sesion
 from app.services.ia_cliente import ServicioIANoDisponibleError
@@ -167,6 +170,37 @@ async def procesar_comando_voz(
     await publicar_contenido(diagrama.id_proyecto, diagrama.id, usuario_actual.id, nuevo_contenido, "voz", antes)
 
     return ComandoVozOut(estado="aplicado", mensaje=mensaje, contenido=nuevo_contenido, transcripcion=texto)
+
+
+@router.post("/{diagrama_id}/sugerir-atributos", response_model=SugerirAtributosOut)
+def sugerir_atributos(
+    diagrama_id: int,
+    datos: SugerirAtributosIn,
+    usuario_actual: Usuario = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """CU14 en CU06: atributos típicos para una clase, sugeridos por el modelo que
+    entrenamos (ml/atributos_clase). No modifica el diagrama: el usuario elige
+    cuáles agregar desde el editor. `def` (no async): FastAPI lo corre en un hilo."""
+    diagrama = _obtener_diagrama_o_404(diagrama_id, db)
+    proyecto = obtener_proyecto_o_404(diagrama.id_proyecto, db)
+    exigir_miembro(proyecto, usuario_actual, db)
+
+    contenido = _contenido_actual(diagrama) or {}
+    try:
+        reconocida, atributos = servicio_atributos.sugerir_atributos(
+            proyecto.nombre, proyecto.descripcion, datos.clase_id, contenido
+        )
+    except servicio_atributos.ClaseNoEncontradaError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Esa clase no existe en el diagrama.")
+
+    if not reconocida:
+        mensaje = "Todavía no conozco clases parecidas a esta, así que no tengo atributos para sugerir."
+    elif not atributos:
+        mensaje = "La clase ya tiene los atributos que conozco para ella."
+    else:
+        mensaje = None
+    return SugerirAtributosOut(estado="ok", mensaje=mensaje, atributos=atributos)
 
 
 @router.post("/{diagrama_id}/digitalizar-imagen", response_model=DigitalizacionOut)

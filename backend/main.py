@@ -4,7 +4,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_cors_origin_regex, get_cors_origins
 from app.realtime import sio
-from app.routers import asistente, auth, chat, diagramas, generacion, historial, invitaciones, proyectos
+from app.routers import (
+    asistente,
+    auth,
+    chat,
+    diagramas,
+    generacion,
+    historial,
+    ia_local,
+    invitaciones,
+    proyectos,
+)
 
 api = FastAPI(title="Gestor de Diagramas UML - API")
 
@@ -29,6 +39,7 @@ api.include_router(generacion.router)
 api.include_router(asistente.router)
 api.include_router(chat.router)
 api.include_router(historial.router)
+api.include_router(ia_local.router)
 
 @api.get("/")
 def read_root():
