@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { usePizarra } from '../../contexts/PizarraContext'
 import { TIPOS_DATO } from '../../constants/tiposDato'
+import { useSugerirAtributos } from '../../hooks/useSugerirAtributos'
 import styles from './InspectorClase.module.css'
 
 const SIMBOLOS = { publico: '+', privado: '-', protegido: '#' }
@@ -12,16 +13,31 @@ function cicloVisibilidad(actual) {
   return ORDEN_VISIBILIDAD[(indice + 1) % ORDEN_VISIBILIDAD.length]
 }
 
-function InspectorClase() {
-  const { claseSeleccionada: clase, seleccionarClase, renombrarClase, editarCampoItem, pedirEliminarClase } =
-    usePizarra()
+function InspectorClase({ diagramaId }) {
+  const {
+    claseSeleccionada: clase,
+    seleccionarClase,
+    renombrarClase,
+    agregarCampoItem,
+    editarCampoItem,
+    pedirEliminarClase,
+  } = usePizarra()
   // Atributos para los que el usuario eligió "Otro…" y escribe el tipo a mano.
   const [tipoLibre, setTipoLibre] = useState(() => new Set())
+  const sugeridor = useSugerirAtributos(diagramaId)
 
   if (!clase) return null
 
   const atributos = clase.data.atributos ?? []
   const metodos = clase.data.metodos ?? []
+  // Lo que ya está en la clase (agregado a mano mientras la IA pensaba) no se ofrece.
+  const nombresActuales = new Set(atributos.map((a) => (a.texto ?? '').trim().toLowerCase()))
+  const sugerencias = sugeridor.sugerencias.filter((s) => !nombresActuales.has(s.nombre.toLowerCase()))
+
+  function agregarSugerido(sugerido) {
+    agregarCampoItem(clase.id, 'atributos', { texto: sugerido.nombre, tipo: sugerido.tipo })
+    sugeridor.quitar(sugerido.nombre)
+  }
 
   function marcarTipoLibre(itemId, activo) {
     setTipoLibre((actual) => {
@@ -125,6 +141,46 @@ function InspectorClase() {
         {atributos.length === 0 && (
           <p className={styles.vacio}>Todavía no tiene atributos. Escribilos directo en la caja de la clase, en “+ atributo”.</p>
         )}
+
+        <div className={styles.sugerir}>
+          <button
+            type="button"
+            className={styles.botonSugerir}
+            onClick={() => sugeridor.pedir(clase.id)}
+            disabled={sugeridor.estado === 'cargando'}
+            title="Nuestro modelo, entrenado con clases de muchos sistemas, propone atributos típicos"
+          >
+            <i className={sugeridor.estado === 'cargando' ? `ti ti-loader-2 ${styles.girando}` : 'ti ti-sparkles'} />
+            {sugeridor.estado === 'cargando' ? 'Buscando…' : 'Sugerir atributos (IA propia)'}
+          </button>
+
+          {sugeridor.mensaje && (
+            <p className={sugeridor.estado === 'error' ? styles.sugerirError : styles.vacio}>{sugeridor.mensaje}</p>
+          )}
+
+          {sugerencias.length > 0 && (
+            <>
+              <div className={styles.chips}>
+                {sugerencias.map((s) => (
+                  <button
+                    key={s.nombre}
+                    type="button"
+                    className={styles.chip}
+                    onClick={() => agregarSugerido(s)}
+                    title="Agregar este atributo"
+                  >
+                    <i className="ti ti-plus" />
+                    {s.nombre}
+                    <span className={styles.chipTipo}>{s.tipo}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" className={styles.botonTodos} onClick={() => sugerencias.forEach(agregarSugerido)}>
+                Agregar todos
+              </button>
+            </>
+          )}
+        </div>
       </section>
 
       <section className={styles.seccion}>

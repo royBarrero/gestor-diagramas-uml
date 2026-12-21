@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Handle, Position } from '@xyflow/react'
 import { usePizarra } from '../../contexts/PizarraContext'
+import { usePredecirTipo } from '../../hooks/usePredecirTipo'
 import styles from './ClaseNode.module.css'
 
 const SIMBOLOS = { publico: '+', privado: '-', protegido: '#' }
@@ -73,10 +74,21 @@ function FilaCampo({ item, esPrimero, esUltimo, onRenombrar, onMover, onEliminar
 }
 
 function SeccionCampos({ claseId, campo, items }) {
-  const { agregarCampoItem, editarCampoItem, moverCampoItem, eliminarCampoItem } = usePizarra()
+  const { agregarCampoItem, editarCampoItem, completarTipoAtributo, moverCampoItem, eliminarCampoItem } =
+    usePizarra()
+  const predecirTipo = usePredecirTipo()
   const [escribiendo, setEscribiendo] = useState(false)
   const cancelado = useRef(false)
   const etiqueta = campo === 'atributos' ? 'atributo' : 'método'
+
+  // Los atributos escritos acá nacen sin tipo: la IA local propone uno al instante.
+  function agregar(valor) {
+    const itemId = agregarCampoItem(claseId, campo, { texto: valor })
+    if (campo !== 'atributos') return
+    predecirTipo(valor).then((tipo) => {
+      if (tipo) completarTipoAtributo(claseId, itemId, tipo)
+    })
+  }
 
   // Enter agrega el ítem y deja el campo vacío para el siguiente; Enter sin
   // texto, Esc o salir del campo cierran el borrador.
@@ -89,7 +101,7 @@ function SeccionCampos({ claseId, campo, items }) {
         event.target.blur()
         return
       }
-      agregarCampoItem(claseId, campo, { texto: valor })
+      agregar(valor)
       event.target.value = ''
     } else if (event.key === 'Escape') {
       cancelado.current = true
@@ -99,7 +111,7 @@ function SeccionCampos({ claseId, campo, items }) {
 
   function handleBlur(event) {
     const valor = event.target.value.trim()
-    if (!cancelado.current && valor) agregarCampoItem(claseId, campo, { texto: valor })
+    if (!cancelado.current && valor) agregar(valor)
     cancelado.current = false
     setEscribiendo(false)
   }

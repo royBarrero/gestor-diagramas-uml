@@ -255,6 +255,18 @@ export function PizarraProvider({ contenidoInicial, children }) {
     [setNodes, registrar]
   )
 
+  // Tipo predicho por la IA local para un atributo recién creado. Llega unos ms
+  // después: solo se aplica si el atributo sigue existiendo y sin tipo, para no
+  // pisar lo que el usuario haya elegido mientras tanto.
+  const completarTipoAtributo = useCallback(
+    (claseId, itemId, tipo) => {
+      const clase = nodesRef.current.find((n) => n.id === claseId)
+      const atributo = clase?.data.atributos?.find((a) => a.id === itemId)
+      if (atributo && !atributo.tipo) editarCampoItem(claseId, 'atributos', itemId, { tipo })
+    },
+    [editarCampoItem]
+  )
+
   const eliminarCampoItem = useCallback(
     (claseId, campo, itemId) => {
       registrar()
@@ -391,6 +403,7 @@ export function PizarraProvider({ contenidoInicial, children }) {
     renombrarClase,
     agregarCampoItem,
     editarCampoItem,
+    completarTipoAtributo,
     eliminarCampoItem,
     moverCampoItem,
     pedirEliminarClase,

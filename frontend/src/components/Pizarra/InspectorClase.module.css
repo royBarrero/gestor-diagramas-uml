@@ -208,6 +208,94 @@
   color: var(--ui-texto-3);
 }
 
+.sugerir {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.botonSugerir {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--ui-primario);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-primario);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.botonSugerir:hover:not(:disabled) {
+  background: #1e2230;
+}
+
+.botonSugerir:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+.girando {
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sugerirError {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-error);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 999px;
+  background: var(--ui-fondo);
+  color: var(--ui-texto);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.chip:hover {
+  border-color: var(--ui-primario);
+}
+
+.chipTipo {
+  color: var(--ui-tipo);
+}
+
+.botonTodos {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--ui-primario);
+  font-size: 13px;
+}
+
+.botonTodos:hover {
+  text-decoration: underline;
+}
+
 .nota {
   margin: 0;
   font-size: 12px;

@@ -464,7 +464,9 @@ function LienzoPizarra({ proyectoId, diagramaId, diagramaNombre, proyectoNombre 
             <ControlesZoom />
             <AvisosEstado avisos={avisos} />
             {listaClasesAbierta && <ListaClases nodos={nodesConPresencia} />}
-            {claseSeleccionada && !tipoRelacionActivo && <InspectorClase key={claseSeleccionada.id} />}
+            {claseSeleccionada && !tipoRelacionActivo && (
+              <InspectorClase key={claseSeleccionada.id} diagramaId={diagramaId} />
+            )}
             {nodoAviso && (
               <AvisoSugerencia
                 aviso={aviso}
